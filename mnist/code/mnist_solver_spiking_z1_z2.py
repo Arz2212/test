@@ -5,10 +5,15 @@ Extends mnist_solver.py by connecting the spiking output layer (lif_out) to both
 hidden spiking layers via C2 (hid1 -> out_dim) and C3 (hid2 -> out_dim), matching
 the original CSDP architecture (summation(C2.outputs, C3.outputs)):
     zy = lif_out(z1 @ C2 + z2 @ C3)
+
+Supports independent per-layer hub neuron parameters (10 total: 5 for layer 1
+and 5 for layer 2), while keeping full backward compatibility with the original
+5 shared baseline hub parameters.
 """
 
 from pathlib import Path
 import argparse
+import json
 import time
 
 import numpy as np
@@ -30,11 +35,32 @@ eta = 0.002
 weight_bound = 1.0
 seed = 1234
 
-tau_m_hab = 4.87563
-v_thr_hab = 0.249441
-tau_hub = 4.39997
-hub_power = 1.20313
-hub_w_init = 0.0503053
+# Hub neuron parameters — Layer 1 (hid1=5000 -> hub1)
+tau_m_hab1 = 4.87563
+v_thr_hab1 = 0.249441
+tau_hub1 = 4.39997
+hub_power1 = 1.20313
+hub_w_init1 = 0.0503053
+
+# Hub neuron parameters — Layer 2 (hid2=1000 -> hub2)
+tau_m_hab2 = 4.87563
+v_thr_hab2 = 0.249441
+tau_hub2 = 4.39997
+hub_power2 = 1.20313
+hub_w_init2 = 0.0503053
+
+HUB_KEYS_10 = (
+    "tau_m_hab1",
+    "v_thr_hab1",
+    "tau_hub1",
+    "hub_power1",
+    "hub_w_init1",
+    "tau_m_hab2",
+    "v_thr_hab2",
+    "tau_hub2",
+    "hub_power2",
+    "hub_w_init2",
+)
 
 in_dim = 784
 out_dim = 10
@@ -48,12 +74,95 @@ num_epochs = 30
 data_dir = str(Path(__file__).resolve().parents[2] / "data" / "mnist")
 
 
+def get_hub_params() -> dict:
+    return {
+        "tau_m_hab1": float(tau_m_hab1),
+        "v_thr_hab1": float(v_thr_hab1),
+        "tau_hub1": float(tau_hub1),
+        "hub_power1": float(hub_power1),
+        "hub_w_init1": float(hub_w_init1),
+        "tau_m_hab2": float(tau_m_hab2),
+        "v_thr_hab2": float(v_thr_hab2),
+        "tau_hub2": float(tau_hub2),
+        "hub_power2": float(hub_power2),
+        "hub_w_init2": float(hub_w_init2),
+    }
+
+
+def set_hub_params(params: dict) -> None:
+    """Apply 10 per-layer (or legacy 5 shared) hub parameters to module globals."""
+    global tau_m_hab1, v_thr_hab1, tau_hub1, hub_power1, hub_w_init1
+    global tau_m_hab2, v_thr_hab2, tau_hub2, hub_power2, hub_w_init2
+
+    if "parameters" in params and isinstance(params["parameters"], dict):
+        params = params["parameters"]
+
+    # Legacy 5 shared keys (applied to both layers first)
+    if "tau_m_hab" in params:
+        tau_m_hab1 = tau_m_hab2 = float(params["tau_m_hab"])
+    if "v_thr_hab" in params:
+        v_thr_hab1 = v_thr_hab2 = float(params["v_thr_hab"])
+    if "tau_hub" in params:
+        tau_hub1 = tau_hub2 = float(params["tau_hub"])
+    if "hub_power" in params:
+        hub_power1 = hub_power2 = float(params["hub_power"])
+    if "hub_w_init" in params:
+        hub_w_init1 = hub_w_init2 = float(params["hub_w_init"])
+
+    # Independent per-layer keys (override layer 1 / layer 2 individually)
+    if "tau_m_hab1" in params:
+        tau_m_hab1 = float(params["tau_m_hab1"])
+    if "v_thr_hab1" in params:
+        v_thr_hab1 = float(params["v_thr_hab1"])
+    if "tau_hub1" in params:
+        tau_hub1 = float(params["tau_hub1"])
+    if "hub_power1" in params:
+        hub_power1 = float(params["hub_power1"])
+    if "hub_w_init1" in params:
+        hub_w_init1 = float(params["hub_w_init1"])
+
+    if "tau_m_hab2" in params:
+        tau_m_hab2 = float(params["tau_m_hab2"])
+    if "v_thr_hab2" in params:
+        v_thr_hab2 = float(params["v_thr_hab2"])
+    if "tau_hub2" in params:
+        tau_hub2 = float(params["tau_hub2"])
+    if "hub_power2" in params:
+        hub_power2 = float(params["hub_power2"])
+    if "hub_w_init2" in params:
+        hub_w_init2 = float(params["hub_w_init2"])
+
+
 class CSDPSNNSpikingZ1Z2(torch.nn.Module):
-    def __init__(self, device, amp_fp16=False):
+    def __init__(self, device, amp_fp16=False, hub_params=None):
         super().__init__()
         self.device = device
         self.amp_fp16 = amp_fp16 and (device.type == "cuda")
         tau_sj = tau_m / dt
+
+        hp = get_hub_params()
+        if hub_params is not None:
+            if "parameters" in hub_params and isinstance(hub_params["parameters"], dict):
+                hub_params = hub_params["parameters"]
+            for base in ("tau_m_hab", "v_thr_hab", "tau_hub", "hub_power", "hub_w_init"):
+                if base in hub_params:
+                    hp[f"{base}1"] = float(hub_params[base])
+                    hp[f"{base}2"] = float(hub_params[base])
+            for k in HUB_KEYS_10:
+                if k in hub_params:
+                    hp[k] = float(hub_params[k])
+
+        self.tau_m_hab1 = hp["tau_m_hab1"]
+        self.v_thr_hab1 = hp["v_thr_hab1"]
+        self.tau_hub1 = hp["tau_hub1"]
+        self.hub_power1 = hp["hub_power1"]
+        self.hub_w_init1 = hp["hub_w_init1"]
+
+        self.tau_m_hab2 = hp["tau_m_hab2"]
+        self.v_thr_hab2 = hp["v_thr_hab2"]
+        self.tau_hub2 = hp["tau_hub2"]
+        self.hub_power2 = hp["hub_power2"]
+        self.hub_w_init2 = hp["hub_w_init2"]
 
         # Hidden layer 1
         self.W1 = nn_param(in_dim, hid1)
@@ -76,14 +185,14 @@ class CSDPSNNSpikingZ1Z2(torch.nn.Module):
         self.hub_fc1 = layer.Linear(hid1, 1, bias=False).to(device)
         self.hub_fc2 = layer.Linear(hid2, 1, bias=False).to(device)
         self.hub_lif1 = neuron.LIFNode(
-            tau=tau_m_hab, v_threshold=v_thr_hab, v_reset=0.0
+            tau=self.tau_m_hab1, v_threshold=self.v_thr_hab1, v_reset=0.0
         ).to(device)
         self.hub_lif2 = neuron.LIFNode(
-            tau=tau_m_hab, v_threshold=v_thr_hab, v_reset=0.0
+            tau=self.tau_m_hab2, v_threshold=self.v_thr_hab2, v_reset=0.0
         ).to(device)
 
-        torch.nn.init.constant_(self.hub_fc1.weight, hub_w_init)
-        torch.nn.init.constant_(self.hub_fc2.weight, hub_w_init)
+        torch.nn.init.constant_(self.hub_fc1.weight, self.hub_w_init1)
+        torch.nn.init.constant_(self.hub_fc2.weight, self.hub_w_init2)
 
         self.hub_fc1.weight.requires_grad_(False)
         self.hub_fc2.weight.requires_grad_(False)
@@ -97,9 +206,9 @@ class CSDPSNNSpikingZ1Z2(torch.nn.Module):
             fused=(device.type == "cuda"),
         )
 
-    def hub_mod(self, z, hub, phase, zmax_buf):
+    def hub_mod(self, z, hub, phase, zmax_buf, power):
         torch.maximum(zmax_buf, hub.max(), out=zmax_buf)
-        factor = (hub / zmax_buf) ** hub_power - phase
+        factor = (hub / zmax_buf) ** power - phase
         return factor * z
 
     def forward(self, x, y, mask, learn=True):
@@ -120,7 +229,8 @@ class CSDPSNNSpikingZ1Z2(torch.nn.Module):
         hub1 = torch.zeros(B, 1, device=dv)
         hub2 = torch.zeros(B, 1, device=dv)
         d = dt / tau_tr
-        decay_hub = 1.0 / tau_hub
+        decay_hub1 = 1.0 / self.tau_hub1
+        decay_hub2 = 1.0 / self.tau_hub2
 
         for _ in range(T):
             z0 = (torch.rand(B, in_dim, device=dv) < x).float()
@@ -144,8 +254,8 @@ class CSDPSNNSpikingZ1Z2(torch.nn.Module):
             tr1 = tr1 + d * (z1 - tr1)
 
             h1_spk = self.hub_lif1(self.hub_fc1(z1))
-            hub1 = hub1 + decay_hub * (-hub1 + h1_spk.float())
-            mod1 = self.hub_mod(tr1, hub1, mask, self.zmax1)
+            hub1 = hub1 + decay_hub1 * (-hub1 + h1_spk.float())
+            mod1 = self.hub_mod(tr1, hub1, mask, self.zmax1, self.hub_power1)
 
             # layer 2
             if self.amp_fp16:
@@ -166,8 +276,8 @@ class CSDPSNNSpikingZ1Z2(torch.nn.Module):
             tr2 = tr2 + d * (z2 - tr2)
 
             h2_spk = self.hub_lif2(self.hub_fc2(z2))
-            hub2 = hub2 + decay_hub * (-hub2 + h2_spk.float())
-            mod2 = self.hub_mod(tr2, hub2, mask, self.zmax2)
+            hub2 = hub2 + decay_hub2 * (-hub2 + h2_spk.float())
+            mod2 = self.hub_mod(tr2, hub2, mask, self.zmax2, self.hub_power2)
 
             # spiking output layer connected to BOTH z1 (C2) and z2 (C3)
             if self.amp_fp16:
@@ -361,7 +471,6 @@ def train_mnist(
 
 
 def main():
-    global tau_m_hab, v_thr_hab, tau_hub, hub_power, hub_w_init
     parser = argparse.ArgumentParser(
         description="MNIST CSDP-SNN with spiking output connected to z1 + z2 (C2 + C3)"
     )
@@ -374,11 +483,37 @@ def main():
     parser.add_argument("--data-dir", default=data_dir)
     parser.add_argument("--batch-size", type=int, default=batch_size)
     parser.add_argument("--dev-batch-size", type=int, default=dev_batch_size)
+
+    # Optional JSON file with hub parameters (supports direct parameters or top_distinct[rank-1])
+    parser.add_argument("--hub-json", type=str, default=None)
+    parser.add_argument(
+        "--hub-rank",
+        type=int,
+        default=0,
+        help="If >0 and --hub-json has top_distinct/top_trials, load 1-indexed rank",
+    )
+
+    # Legacy shared flags (apply to both hidden layers)
     parser.add_argument("--tau-m-hab", type=float, default=None)
     parser.add_argument("--v-thr-hab", type=float, default=None)
     parser.add_argument("--tau-hub", type=float, default=None)
     parser.add_argument("--hub-power", type=float, default=None)
     parser.add_argument("--hub-w-init", type=float, default=None)
+
+    # Per-layer hub flags (Layer 1: hid1=5000)
+    parser.add_argument("--tau-m-hab1", type=float, default=None)
+    parser.add_argument("--v-thr-hab1", type=float, default=None)
+    parser.add_argument("--tau-hub1", type=float, default=None)
+    parser.add_argument("--hub-power1", type=float, default=None)
+    parser.add_argument("--hub-w-init1", type=float, default=None)
+
+    # Per-layer hub flags (Layer 2: hid2=1000)
+    parser.add_argument("--tau-m-hab2", type=float, default=None)
+    parser.add_argument("--v-thr-hab2", type=float, default=None)
+    parser.add_argument("--tau-hub2", type=float, default=None)
+    parser.add_argument("--hub-power2", type=float, default=None)
+    parser.add_argument("--hub-w-init2", type=float, default=None)
+
     parser.add_argument(
         "--amp-fp16",
         action="store_true",
@@ -386,22 +521,41 @@ def main():
     )
     args = parser.parse_args()
 
-    if args.tau_m_hab is not None:
-        tau_m_hab = args.tau_m_hab
-    if args.v_thr_hab is not None:
-        v_thr_hab = args.v_thr_hab
-    if args.tau_hub is not None:
-        tau_hub = args.tau_hub
-    if args.hub_power is not None:
-        hub_power = args.hub_power
-    if args.hub_w_init is not None:
-        hub_w_init = args.hub_w_init
+    if args.hub_json:
+        payload = json.loads(Path(args.hub_json).read_text(encoding="utf-8"))
+        if args.hub_rank > 0:
+            entries = payload.get("top_distinct") or payload.get("top_trials") or []
+            if args.hub_rank > len(entries):
+                raise ValueError(
+                    f"--hub-rank {args.hub_rank} out of range (only {len(entries)} entries in {args.hub_json})"
+                )
+            set_hub_params(entries[args.hub_rank - 1])
+        else:
+            set_hub_params(payload)
 
+    overrides = {}
+    for key in (
+        "tau_m_hab",
+        "v_thr_hab",
+        "tau_hub",
+        "hub_power",
+        "hub_w_init",
+        *HUB_KEYS_10,
+    ):
+        val = getattr(args, key)
+        if val is not None:
+            overrides[key] = val
+    if overrides:
+        set_hub_params(overrides)
+
+    hp = get_hub_params()
     print(
         f"MNIST CSDP-SNN Spiking (C2+C3: {hid1}+{hid2} -> {out_dim}) | "
         f"epochs={args.epochs}, device={args.device}, amp_fp16={args.amp_fp16}\n"
-        f"Hub params: tau_m_hab={tau_m_hab}, v_thr_hab={v_thr_hab}, "
-        f"tau_hub={tau_hub}, hub_power={hub_power}, hub_w_init={hub_w_init}",
+        f"Hub L1 (hid1={hid1}): tau_m_hab1={hp['tau_m_hab1']}, v_thr_hab1={hp['v_thr_hab1']}, "
+        f"tau_hub1={hp['tau_hub1']}, hub_power1={hp['hub_power1']}, hub_w_init1={hp['hub_w_init1']}\n"
+        f"Hub L2 (hid2={hid2}): tau_m_hab2={hp['tau_m_hab2']}, v_thr_hab2={hp['v_thr_hab2']}, "
+        f"tau_hub2={hp['tau_hub2']}, hub_power2={hp['hub_power2']}, hub_w_init2={hp['hub_w_init2']}",
         flush=True,
     )
 

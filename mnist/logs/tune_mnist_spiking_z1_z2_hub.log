@@ -1,0 +1,264 @@
+MNIST Spiking Z1+Z2 (C2+C3 -> lif_out) | 10 per-layer hub params
+CPU: 12 | GPU: 1 | device: cuda | amp_fp16: False | gpu/trial: 0.5 | cpu/trial: 1 | concurrent: 2 | target trials: 1000 | hid1=5000, hid2=1000
+Fixed non-hub parameters from mnist_solver_spiking_z1_z2.py: T=50, dt=3.0, tau_m=100.0, v_thr=0.055, tau_tr=13.0, R_m=1.0, inh_R=0.01, goodness_thr=10.0, eta=0.002, weight_bound=1.0, seed=1234, batch_size=500, dev_batch_size=1000
+2026-11-30 09:57:37,636	WARNING authentication_token_setup.py:88 -- Token authentication is enabled for this Ray cluster. Set RAY_AUTH_MODE=disabled to opt out. For more information, see https://docs.ray.io/en/latest/ray-security/token-auth.html
+2026-11-30 09:57:43,594	INFO worker.py:2038 -- Started a local Ray instance.
+╭───────────────────────────────────────────────────────────────────────╮
+│ Configuration for experiment     mnist_spiking_z1_z2_hub10_hyperopt   │
+├───────────────────────────────────────────────────────────────────────┤
+│ Search algorithm                 SearchGenerator                      │
+│ Scheduler                        FIFOScheduler                        │
+│ Number of trials                 1000                                 │
+╰───────────────────────────────────────────────────────────────────────╯
+
+View detailed results here: /content/work/ray_results/mnist_spiking_z1_z2_hub10_hyperopt
+To visualize your results with TensorBoard, run: `tensorboard --logdir /tmp/ray/session_2026-11-30_09-57-37_636580_5487/artifacts/2026-11-30_09-57-47/mnist_spiking_z1_z2_hub10_hyperopt/driver_artifacts`
+[NEW BEST] Trial    1/1000 | test_acc=0.9418 (train=0.9596) | [3.0m]
+           L1: tau_m_hab1=7.2541, v_thr_hab1=0.29254, tau_hub1=2.6004, hub_power1=1.7026, hub_w_init1=0.023898
+           L2: tau_m_hab2=7.2541, v_thr_hab2=0.29254, tau_hub2=2.6004, hub_power2=1.7026, hub_w_init2=0.023898
+[Progress] Trial   10/1000 | last_acc=0.8013 (train=0.9168) | best_acc=0.9418 | [15.1m, 0.66 tr/m, ETA 1495.2m]
+[Progress] Trial   20/1000 | last_acc=0.9303 (train=0.9584) | best_acc=0.9418 | [30.2m, 0.66 tr/m, ETA 1480.6m]
+[Progress] Trial   30/1000 | last_acc=0.9251 (train=0.9599) | best_acc=0.9418 | [45.2m, 0.66 tr/m, ETA 1462.9m]
+[Progress] Trial   40/1000 | last_acc=0.8695 (train=0.8910) | best_acc=0.9418 | [60.3m, 0.66 tr/m, ETA 1446.5m]
+[Progress] Trial   50/1000 | last_acc=0.9250 (train=0.9324) | best_acc=0.9418 | [75.3m, 0.66 tr/m, ETA 1430.4m]
+[36m(objective pid=29555)[0m Exception ignored in: <function WeakSet.__init__.<locals>._remove at 0x7ef9315c59e0>
+[36m(objective pid=29555)[0m Traceback (most recent call last):
+[36m(objective pid=29555)[0m   File "/usr/lib/python3.13/_weakrefset.py", line 39, in _remove
+[36m(objective pid=29555)[0m     def _remove(item, selfref=ref(self)):
+[36m(objective pid=29555)[0m   File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 1063, in sigterm_handler
+[36m(objective pid=29555)[0m     raise_sys_exit_with_custom_error_message(
+[36m(objective pid=29555)[0m   File "python/ray/_raylet.pyx", line 712, in ray._raylet.raise_sys_exit_with_custom_error_message
+[36m(objective pid=29555)[0m SystemExit: 1
+[Progress] Trial   60/1000 | last_acc=0.9275 (train=0.9573) | best_acc=0.9418 | [90.3m, 0.66 tr/m, ETA 1414.8m]
+[Progress] Trial   70/1000 | last_acc=0.9133 (train=0.9298) | best_acc=0.9418 | [105.4m, 0.66 tr/m, ETA 1400.1m]
+[Progress] Trial   80/1000 | last_acc=0.9042 (train=0.9404) | best_acc=0.9418 | [120.6m, 0.66 tr/m, ETA 1386.4m]
+[Progress] Trial   90/1000 | last_acc=0.7742 (train=0.9595) | best_acc=0.9418 | [135.6m, 0.66 tr/m, ETA 1371.2m]
+[Progress] Trial  100/1000 | last_acc=0.9277 (train=0.9233) | best_acc=0.9418 | [150.7m, 0.66 tr/m, ETA 1356.0m]
+[NEW BEST] Trial  105/1000 | test_acc=0.9446 (train=0.9602) | [159.5m]
+           L1: tau_m_hab1=2.2734, v_thr_hab1=0.60643, tau_hub1=3.1313, hub_power1=0.82671, hub_w_init1=0.013354
+           L2: tau_m_hab2=7.542, v_thr_hab2=0.42505, tau_hub2=3.9415, hub_power2=2.1274, hub_w_init2=0.024076
+[Progress] Trial  110/1000 | last_acc=0.9411 (train=0.9579) | best_acc=0.9446 | [165.4m, 0.66 tr/m, ETA 1338.6m]
+[NEW BEST] Trial  111/1000 | test_acc=0.9468 (train=0.9639) | [168.3m]
+           L1: tau_m_hab1=2.3382, v_thr_hab1=0.6651, tau_hub1=3.6762, hub_power1=1.2075, hub_w_init1=0.022742
+           L2: tau_m_hab2=8.6064, v_thr_hab2=0.34826, tau_hub2=1.805, hub_power2=2.0785, hub_w_init2=0.026268
+[NEW BEST] Trial  113/1000 | test_acc=0.9488 (train=0.9615) | [171.2m]
+           L1: tau_m_hab1=2.2645, v_thr_hab1=0.67548, tau_hub1=5.8893, hub_power1=0.81659, hub_w_init1=0.023013
+           L2: tau_m_hab2=8.6817, v_thr_hab2=0.21292, tau_hub2=1.8584, hub_power2=2.1067, hub_w_init2=0.019113
+[NEW BEST] Trial  118/1000 | test_acc=0.9499 (train=0.9555) | [177.2m]
+           L1: tau_m_hab1=4.1634, v_thr_hab1=0.72125, tau_hub1=6.3976, hub_power1=0.80088, hub_w_init1=0.033349
+           L2: tau_m_hab2=11.116, v_thr_hab2=0.075037, tau_hub2=1.9959, hub_power2=2.0991, hub_w_init2=0.014937
+[Progress] Trial  120/1000 | last_acc=0.9334 (train=0.9620) | best_acc=0.9499 | [180.1m, 0.67 tr/m, ETA 1320.8m]
+[NEW BEST] Trial  122/1000 | test_acc=0.9504 (train=0.9575) | [183.0m]
+           L1: tau_m_hab1=3.698, v_thr_hab1=0.55146, tau_hub1=6.2385, hub_power1=0.91239, hub_w_init1=0.033935
+           L2: tau_m_hab2=11.405, v_thr_hab2=0.076318, tau_hub2=2.0857, hub_power2=1.8986, hub_w_init2=0.013306
+[Progress] Trial  130/1000 | last_acc=0.9414 (train=0.9639) | best_acc=0.9504 | [194.7m, 0.67 tr/m, ETA 1302.7m]
+[Progress] Trial  140/1000 | last_acc=0.9300 (train=0.9500) | best_acc=0.9504 | [209.0m, 0.67 tr/m, ETA 1284.1m]
+[NEW BEST] Trial  142/1000 | test_acc=0.9509 (train=0.9612) | [212.0m]
+           L1: tau_m_hab1=2.8624, v_thr_hab1=0.55555, tau_hub1=6.7672, hub_power1=1.1679, hub_w_init1=0.010381
+           L2: tau_m_hab2=7.869, v_thr_hab2=0.0739, tau_hub2=1.4413, hub_power2=2.0755, hub_w_init2=0.0056367
+[Progress] Trial  150/1000 | last_acc=0.9431 (train=0.9597) | best_acc=0.9509 | [223.5m, 0.67 tr/m, ETA 1266.4m]
+[NEW BEST] Trial  152/1000 | test_acc=0.9531 (train=0.9589) | [226.3m]
+           L1: tau_m_hab1=2.0606, v_thr_hab1=0.59791, tau_hub1=7.6306, hub_power1=0.76917, hub_w_init1=0.0080673
+           L2: tau_m_hab2=7.4413, v_thr_hab2=0.059041, tau_hub2=1.7505, hub_power2=2.1353, hub_w_init2=0.0063846
+[Progress] Trial  160/1000 | last_acc=0.9370 (train=0.9650) | best_acc=0.9531 | [237.7m, 0.67 tr/m, ETA 1248.1m]
+[36m(objective pid=75146)[0m Exception ignored in: <function WeakSet.__init__.<locals>._remove at 0x7bc4a60c59e0>
+[36m(objective pid=75146)[0m Traceback (most recent call last):
+[36m(objective pid=75146)[0m   File "/usr/lib/python3.13/_weakrefset.py", line 39, in _remove
+[36m(objective pid=75146)[0m     def _remove(item, selfref=ref(self)):
+[36m(objective pid=75146)[0m   File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 1063, in sigterm_handler
+[36m(objective pid=75146)[0m     raise_sys_exit_with_custom_error_message(
+[36m(objective pid=75146)[0m   File "python/ray/_raylet.pyx", line 712, in ray._raylet.raise_sys_exit_with_custom_error_message
+[36m(objective pid=75146)[0m SystemExit: 1
+[Progress] Trial  170/1000 | last_acc=0.9396 (train=0.9537) | best_acc=0.9531 | [251.8m, 0.68 tr/m, ETA 1229.6m]
+[Progress] Trial  180/1000 | last_acc=0.9269 (train=0.9575) | best_acc=0.9531 | [266.1m, 0.68 tr/m, ETA 1212.1m]
+[Progress] Trial  190/1000 | last_acc=0.9446 (train=0.9581) | best_acc=0.9531 | [280.2m, 0.68 tr/m, ETA 1194.6m]
+[Progress] Trial  200/1000 | last_acc=0.9388 (train=0.9549) | best_acc=0.9531 | [294.4m, 0.68 tr/m, ETA 1177.5m]
+[Progress] Trial  210/1000 | last_acc=0.9305 (train=0.9621) | best_acc=0.9531 | [308.6m, 0.68 tr/m, ETA 1160.8m]
+[Progress] Trial  220/1000 | last_acc=0.9315 (train=0.9601) | best_acc=0.9531 | [322.7m, 0.68 tr/m, ETA 1144.0m]
+[Progress] Trial  230/1000 | last_acc=0.9224 (train=0.9601) | best_acc=0.9531 | [336.8m, 0.68 tr/m, ETA 1127.5m]
+[Progress] Trial  240/1000 | last_acc=0.9373 (train=0.9527) | best_acc=0.9531 | [350.9m, 0.68 tr/m, ETA 1111.2m]
+[Progress] Trial  250/1000 | last_acc=0.9310 (train=0.9617) | best_acc=0.9531 | [365.0m, 0.68 tr/m, ETA 1095.0m]
+[36m(objective pid=110807)[0m Exception ignored in: <function WeakSet.__init__.<locals>._remove at 0x798df9ef59e0>
+[36m(objective pid=110807)[0m Traceback (most recent call last):
+[36m(objective pid=110807)[0m   File "/usr/lib/python3.13/_weakrefset.py", line 39, in _remove
+[36m(objective pid=110807)[0m     def _remove(item, selfref=ref(self)):
+[36m(objective pid=110807)[0m   File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 1063, in sigterm_handler
+[36m(objective pid=110807)[0m     raise_sys_exit_with_custom_error_message(
+[36m(objective pid=110807)[0m   File "python/ray/_raylet.pyx", line 712, in ray._raylet.raise_sys_exit_with_custom_error_message
+[36m(objective pid=110807)[0m SystemExit: 1
+[36m(objective pid=110899)[0m Exception ignored in: <function WeakSet.__init__.<locals>._remove at 0x7a929f82d9e0>
+[36m(objective pid=110899)[0m Traceback (most recent call last):
+[36m(objective pid=110899)[0m   File "/usr/lib/python3.13/_weakrefset.py", line 39, in _remove
+[36m(objective pid=110899)[0m     def _remove(item, selfref=ref(self)):
+[36m(objective pid=110899)[0m   File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 1063, in sigterm_handler
+[36m(objective pid=110899)[0m     raise_sys_exit_with_custom_error_message(
+[36m(objective pid=110899)[0m   File "python/ray/_raylet.pyx", line 712, in ray._raylet.raise_sys_exit_with_custom_error_message
+[36m(objective pid=110899)[0m SystemExit: 1
+[36m(objective pid=112548)[0m Exception ignored in: <function WeakSet.__init__.<locals>._remove at 0x7a62a1a5d9e0>
+[36m(objective pid=112548)[0m Traceback (most recent call last):
+[36m(objective pid=112548)[0m   File "/usr/lib/python3.13/_weakrefset.py", line 39, in _remove
+[36m(objective pid=112548)[0m     def _remove(item, selfref=ref(self)):
+[36m(objective pid=112548)[0m   File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 1063, in sigterm_handler
+[36m(objective pid=112548)[0m     raise_sys_exit_with_custom_error_message(
+[36m(objective pid=112548)[0m   File "python/ray/_raylet.pyx", line 712, in ray._raylet.raise_sys_exit_with_custom_error_message
+[36m(objective pid=112548)[0m SystemExit: 1
+[Progress] Trial  260/1000 | last_acc=0.9437 (train=0.9613) | best_acc=0.9531 | [379.2m, 0.69 tr/m, ETA 1079.3m]
+[36m(objective pid=114983)[0m Exception ignored in: <function WeakSet.__init__.<locals>._remove at 0x7b642c4919e0>
+[36m(objective pid=114983)[0m Traceback (most recent call last):
+[36m(objective pid=114983)[0m   File "/usr/lib/python3.13/_weakrefset.py", line 39, in _remove
+[36m(objective pid=114983)[0m     def _remove(item, selfref=ref(self)):
+[36m(objective pid=114983)[0m   File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 1063, in sigterm_handler
+[36m(objective pid=114983)[0m     raise_sys_exit_with_custom_error_message(
+[36m(objective pid=114983)[0m   File "python/ray/_raylet.pyx", line 712, in ray._raylet.raise_sys_exit_with_custom_error_message
+[36m(objective pid=114983)[0m SystemExit: 1
+[Progress] Trial  270/1000 | last_acc=0.9366 (train=0.9589) | best_acc=0.9531 | [393.3m, 0.69 tr/m, ETA 1063.4m]
+[Progress] Trial  280/1000 | last_acc=0.8983 (train=0.9555) | best_acc=0.9531 | [407.4m, 0.69 tr/m, ETA 1047.6m]
+[Progress] Trial  290/1000 | last_acc=0.9326 (train=0.9573) | best_acc=0.9531 | [421.4m, 0.69 tr/m, ETA 1031.7m]
+[Progress] Trial  300/1000 | last_acc=0.9392 (train=0.9601) | best_acc=0.9531 | [435.4m, 0.69 tr/m, ETA 1015.9m]
+[Progress] Trial  310/1000 | last_acc=0.9486 (train=0.9610) | best_acc=0.9531 | [449.5m, 0.69 tr/m, ETA 1000.6m]
+[Progress] Trial  320/1000 | last_acc=0.9305 (train=0.9520) | best_acc=0.9531 | [463.6m, 0.69 tr/m, ETA 985.0m]
+[Progress] Trial  330/1000 | last_acc=0.9521 (train=0.9630) | best_acc=0.9531 | [477.6m, 0.69 tr/m, ETA 969.7m]
+[Progress] Trial  340/1000 | last_acc=0.9181 (train=0.9518) | best_acc=0.9531 | [491.6m, 0.69 tr/m, ETA 954.3m]
+[36m(objective pid=147997)[0m Exception ignored in: <function WeakSet.__init__.<locals>._remove at 0x7e0807dd59e0>
+[36m(objective pid=147997)[0m Traceback (most recent call last):
+[36m(objective pid=147997)[0m   File "/usr/lib/python3.13/_weakrefset.py", line 39, in _remove
+[36m(objective pid=147997)[0m     def _remove(item, selfref=ref(self)):
+[36m(objective pid=147997)[0m   File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 1063, in sigterm_handler
+[36m(objective pid=147997)[0m     raise_sys_exit_with_custom_error_message(
+[36m(objective pid=147997)[0m   File "python/ray/_raylet.pyx", line 712, in ray._raylet.raise_sys_exit_with_custom_error_message
+[36m(objective pid=147997)[0m SystemExit: 1
+[Progress] Trial  350/1000 | last_acc=0.9407 (train=0.9593) | best_acc=0.9531 | [505.6m, 0.69 tr/m, ETA 939.0m]
+[Progress] Trial  360/1000 | last_acc=0.9417 (train=0.9592) | best_acc=0.9531 | [519.6m, 0.69 tr/m, ETA 923.7m]
+[Progress] Trial  370/1000 | last_acc=0.8970 (train=0.9586) | best_acc=0.9531 | [533.6m, 0.69 tr/m, ETA 908.6m]
+[Progress] Trial  380/1000 | last_acc=0.9413 (train=0.9614) | best_acc=0.9531 | [547.6m, 0.69 tr/m, ETA 893.5m]
+[36m(objective pid=163399)[0m Exception ignored in: <function WeakSet.__init__.<locals>._remove at 0x7d9ea75619e0>
+[36m(objective pid=163399)[0m Traceback (most recent call last):
+[36m(objective pid=163399)[0m   File "/usr/lib/python3.13/_weakrefset.py", line 39, in _remove
+[36m(objective pid=163399)[0m     def _remove(item, selfref=ref(self)):
+[36m(objective pid=163399)[0m   File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 1063, in sigterm_handler
+[36m(objective pid=163399)[0m     raise_sys_exit_with_custom_error_message(
+[36m(objective pid=163399)[0m   File "python/ray/_raylet.pyx", line 712, in ray._raylet.raise_sys_exit_with_custom_error_message
+[36m(objective pid=163399)[0m SystemExit: 1
+[Progress] Trial  390/1000 | last_acc=0.9485 (train=0.9639) | best_acc=0.9531 | [561.6m, 0.69 tr/m, ETA 878.4m]
+[Progress] Trial  400/1000 | last_acc=0.9267 (train=0.9566) | best_acc=0.9531 | [575.6m, 0.69 tr/m, ETA 863.4m]
+[Progress] Trial  410/1000 | last_acc=0.9398 (train=0.9581) | best_acc=0.9531 | [589.6m, 0.70 tr/m, ETA 848.5m]
+[Progress] Trial  420/1000 | last_acc=0.9316 (train=0.9523) | best_acc=0.9531 | [603.6m, 0.70 tr/m, ETA 833.6m]
+[36m(objective pid=180208)[0m Exception ignored in: <function WeakSet.__init__.<locals>._remove at 0x7b49fa9759e0>
+[36m(objective pid=180208)[0m Traceback (most recent call last):
+[36m(objective pid=180208)[0m   File "/usr/lib/python3.13/_weakrefset.py", line 39, in _remove
+[36m(objective pid=180208)[0m     def _remove(item, selfref=ref(self)):
+[36m(objective pid=180208)[0m   File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 1063, in sigterm_handler
+[36m(objective pid=180208)[0m     raise_sys_exit_with_custom_error_message(
+[36m(objective pid=180208)[0m   File "python/ray/_raylet.pyx", line 712, in ray._raylet.raise_sys_exit_with_custom_error_message
+[36m(objective pid=180208)[0m SystemExit: 1
+[Progress] Trial  430/1000 | last_acc=0.9078 (train=0.9477) | best_acc=0.9531 | [617.6m, 0.70 tr/m, ETA 818.7m]
+[Progress] Trial  440/1000 | last_acc=0.9332 (train=0.9493) | best_acc=0.9531 | [631.6m, 0.70 tr/m, ETA 803.9m]
+[Progress] Trial  450/1000 | last_acc=0.9341 (train=0.9561) | best_acc=0.9531 | [645.7m, 0.70 tr/m, ETA 789.1m]
+[Progress] Trial  460/1000 | last_acc=0.9378 (train=0.9593) | best_acc=0.9531 | [659.6m, 0.70 tr/m, ETA 774.3m]
+*** SIGTERM received at time=1796072785 on cpu 3 ***
+PC: @     0x7fc51145ee51  (unknown)  (unknown)
+    @     0x7fc51140b330  1905029552  (unknown)
+    @     0x7fc511461d6e        224  pthread_cond_timedwait
+    @     0x7fc4167ea5ef       1184  ray::core::GetRequest::Wait()
+    @     0x7fc4167ecca7       1328  ray::core::CoreWorkerMemoryStore::GetImpl()
+    @     0x7fc4167edf0d       1360  ray::core::CoreWorkerMemoryStore::Wait()
+[failure_signal_handler.cc : 345] RAW: Signal 15 raised at PC=0x7fc5114e1d6a while already in AbslFailureSignalHandler()
+*** SIGTERM received at time=1796072785 on cpu 3 ***
+PC: @     0x7fc5114e1d6a  (unknown)  __read
+    @     0x7fc51140b330       3344  (unknown)
+    @     0x7fc4173bc0ec         80  absl::lts_20230802::debugging_internal::ReadPersistent()
+    @     0x7fc4173bc2e7        144  absl::lts_20230802::debugging_internal::FindSymbol()
+    @     0x7fc4173bd629       1312  absl::lts_20230802::debugging_internal::(anonymous namespace)::Symbolizer::GetUncachedSymbol()
+    @     0x7fc4173bd9fb         80  absl::lts_20230802::Symbolize()
+    @     0x7fc4173a805d       2144  absl::lts_20230802::debugging_internal::(anonymous namespace)::DumpPCAndFrameSizeAndSymbol()
+    @     0x7fc4173a81d6        192  absl::lts_20230802::debugging_internal::DumpPCAndFrameSizesAndStackTrace()
+    @     0x7fc4173a7b16        496  absl::lts_20230802::WriteStackTrace()
+    @     0x7fc4173a7d21         80  absl::lts_20230802::AbslFailureSignalHandler()
+    @     0x7fc51140b330  1905029552  (unknown)
+    @     0x7fc511461d6e        224  pthread_cond_timedwait
+    @     0x7fc4167ea5ef       1184  ray::core::GetRequest::Wait()
+    @     0x7fc4167ecca7       1328  ray::core::CoreWorkerMemoryStore::GetImpl()
+    @     0x7fc4167edf0d       1360  ray::core::CoreWorkerMemoryStore::Wait()
+    @     0x7fc4166815f3       1776  ray::core::CoreWorker::Wait()
+    @     0x7fc4165a1651        464  __pyx_pw_3ray_7_raylet_10CoreWorker_53wait()
+    @           0x56d593         32  PyObject_Vectorcall
+    @           0x445b45        432  (unknown)
+    @           0x64cf5a        112  PyEval_EvalCode
+    @           0x689832         48  (unknown)
+    @           0x686a9e        112  (unknown)
+    @           0x6833fb         96  (unknown)
+    @           0x6828c4        128  (unknown)
+    @           0x6826b5         64  (unknown)
+    @           0x680e4c        288  Py_RunMain
+    @           0x63c1ad         48  Py_BytesMain
+    @     0x7fc5113f01ca        160  (unknown)
+    @     0x7fc5113f028b         96  __libc_start_main
+    @           0x63b645  (unknown)  _start
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474: *** SIGTERM received at time=1796072785 on cpu 3 ***
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474: PC: @     0x7fc5114e1d6a  (unknown)  __read
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc51140b330       3344  (unknown)
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc4173bc0ec         80  absl::lts_20230802::debugging_internal::ReadPersistent()
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc4173bc2e7        144  absl::lts_20230802::debugging_internal::FindSymbol()
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc4173bd629       1312  absl::lts_20230802::debugging_internal::(anonymous namespace)::Symbolizer::GetUncachedSymbol()
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc4173bd9fb         80  absl::lts_20230802::Symbolize()
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc4173a805d       2144  absl::lts_20230802::debugging_internal::(anonymous namespace)::DumpPCAndFrameSizeAndSymbol()
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc4173a81d6        192  absl::lts_20230802::debugging_internal::DumpPCAndFrameSizesAndStackTrace()
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc4173a7b16        496  absl::lts_20230802::WriteStackTrace()
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc4173a7d21         80  absl::lts_20230802::AbslFailureSignalHandler()
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc51140b330  1905029552  (unknown)
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc511461d6e        224  pthread_cond_timedwait
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc4167ea5ef       1184  ray::core::GetRequest::Wait()
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc4167ecca7       1328  ray::core::CoreWorkerMemoryStore::GetImpl()
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc4167edf0d       1360  ray::core::CoreWorkerMemoryStore::Wait()
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc4166815f3       1776  ray::core::CoreWorker::Wait()
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @     0x7fc4165a1651        464  __pyx_pw_3ray_7_raylet_10CoreWorker_53wait()
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @           0x56d593         32  PyObject_Vectorcall
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @           0x445b45        432  (unknown)
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @           0x64cf5a        112  PyEval_EvalCode
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @           0x689832         48  (unknown)
+[2026-11-30 21:06:25,342 E 5487 5487] logging.cc:474:     @           0x686a9e        112  (unknown)
+[2026-11-30 21:06:25,343 E 5487 5487] logging.cc:474:     @           0x6833fb         96  (unknown)
+[2026-11-30 21:06:25,343 E 5487 5487] logging.cc:474:     @           0x6828c4        128  (unknown)
+[2026-11-30 21:06:25,343 E 5487 5487] logging.cc:474:     @           0x6826b5         64  (unknown)
+[2026-11-30 21:06:25,343 E 5487 5487] logging.cc:474:     @           0x680e4c        288  Py_RunMain
+[2026-11-30 21:06:25,343 E 5487 5487] logging.cc:474:     @           0x63c1ad         48  Py_BytesMain
+[2026-11-30 21:06:25,343 E 5487 5487] logging.cc:474:     @     0x7fc5113f01ca        160  (unknown)
+[2026-11-30 21:06:25,343 E 5487 5487] logging.cc:474:     @     0x7fc5113f028b         96  __libc_start_main
+[2026-11-30 21:06:25,343 E 5487 5487] logging.cc:474:     @           0x63b645  (unknown)  _start
+    @     0x7fc4166815f3       1776  ray::core::CoreWorker::Wait()
+    @     0x7fc4165a1651        464  __pyx_pw_3ray_7_raylet_10CoreWorker_53wait()
+    @           0x56d593         32  PyObject_Vectorcall
+    @           0x445b45        432  (unknown)
+    @           0x64cf5a        112  PyEval_EvalCode
+    @           0x689832         48  (unknown)
+    @           0x686a9e        112  (unknown)
+    @           0x6833fb         96  (unknown)
+    @           0x6828c4        128  (unknown)
+    @           0x6826b5         64  (unknown)
+    @           0x680e4c        288  Py_RunMain
+    @           0x63c1ad         48  Py_BytesMain
+    @     0x7fc5113f01ca        160  (unknown)
+    @     0x7fc5113f028b         96  __libc_start_main
+    @           0x63b645  (unknown)  _start
+[2026-11-30 21:06:25,344 E 5487 5487] logging.cc:474: *** SIGTERM received at time=1796072785 on cpu 3 ***
+[2026-11-30 21:06:25,344 E 5487 5487] logging.cc:474: PC: @     0x7fc51145ee51  (unknown)  (unknown)
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @     0x7fc51140b330  1905029552  (unknown)
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @     0x7fc511461d6e        224  pthread_cond_timedwait
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @     0x7fc4167ea5ef       1184  ray::core::GetRequest::Wait()
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @     0x7fc4167ecca7       1328  ray::core::CoreWorkerMemoryStore::GetImpl()
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @     0x7fc4167edf0d       1360  ray::core::CoreWorkerMemoryStore::Wait()
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @     0x7fc4166815f3       1776  ray::core::CoreWorker::Wait()
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @     0x7fc4165a1651        464  __pyx_pw_3ray_7_raylet_10CoreWorker_53wait()
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @           0x56d593         32  PyObject_Vectorcall
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @           0x445b45        432  (unknown)
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @           0x64cf5a        112  PyEval_EvalCode
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @           0x689832         48  (unknown)
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @           0x686a9e        112  (unknown)
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @           0x6833fb         96  (unknown)
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @           0x6828c4        128  (unknown)
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @           0x6826b5         64  (unknown)
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @           0x680e4c        288  Py_RunMain
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @           0x63c1ad         48  Py_BytesMain
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @     0x7fc5113f01ca        160  (unknown)
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @     0x7fc5113f028b         96  __libc_start_main
+[2026-11-30 21:06:25,345 E 5487 5487] logging.cc:474:     @           0x63b645  (unknown)  _start
