@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **Обновлено 2026-12-02:** Полная актуальная версия контекста, включающая все эксперименты, абляции стандартной FC `5000×1000`, расширенный каталог неудачных попыток/багов (включая ловушку BF16 на Tesla T4) и идеи упрощения чипа (`Adam`, `softmax`, провода `Vy`, `unsupervised CSDP`), находится в новом файле **[`AI_AGENT_FULL_CONTEXT.md`](./AI_AGENT_FULL_CONTEXT.md)**. Читай в первую очередь его!
+
 # AI Agent Full Context & Project Handoff (`AI_HANDOFF.md`)
 
 > **Purpose of this file:** Complete, self-contained technical & scientific memory transfer for a fresh AI agent running on a new server. Read this file first before making any changes or launching experiments.
