@@ -1,0 +1,7 @@
+[CIFAR-10] AllSpikingMemristorCSDPHubSNN (100% SPIKING LIFNode output, ZERO weight sharing, NO zscore, ZERO aug) | color=opponent(6ch, alpha=3.0, beta=4.0, lum=2.0, k=3) ch_means=[0.172, 0.224, 0.11, 0.091, 0.085, 0.204] (avg=0.148) | t1=256x(150->64)->p8 t2=64x(576->80)->p8 tc=25x(726->32) fc=2000 | lif_out=12016->10 (R_out=0.06, v_thr=0.055) | hub_w=(0.0023,0.005,0.015,0.038) | T=30 T_eval=100 hard_neg=0.5 amp=torch.float16 | memristors=23.67M
+Epoch  1/5  Train: 0.4335  Test: 0.4967  Best: 0.4967 (ep 1)  [11.24m] | r=(0.028,0.042,0.092,0.014) h=(0.60,0.61,0.59,0.56) out(ry=0.451,cmax=55.9,tie=0.110,sat=0.000)
+Epoch  2/5  Train: 0.5573  Test: 0.5339  Best: 0.5339 (ep 2)  [22.50m] | r=(0.028,0.042,0.089,0.014) h=(0.60,0.62,0.59,0.59) out(ry=0.444,cmax=57.4,tie=0.092,sat=0.000)
+Epoch  3/5  Train: 0.6046  Test: 0.5476  Best: 0.5476 (ep 3)  [33.75m] | r=(0.028,0.042,0.089,0.016) h=(0.61,0.62,0.60,0.62) out(ry=0.435,cmax=56.7,tie=0.094,sat=0.000)
+Epoch  4/5  Train: 0.6330  Test: 0.5759  Best: 0.5759 (ep 4)  [45.01m] | r=(0.029,0.044,0.091,0.018) h=(0.62,0.64,0.61,0.65) out(ry=0.429,cmax=56.6,tie=0.087,sat=0.000)
+Epoch  5/5  Train: 0.6410  Test: 0.5817  Best: 0.5817 (ep 5)  [56.27m] | r=(0.028,0.043,0.091,0.019) h=(0.62,0.63,0.60,0.65) out(ry=0.428,cmax=56.6,tie=0.091,sat=0.000)
+FINAL Best: 0.5817 at epoch 5 in 56.27m
